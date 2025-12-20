@@ -44,10 +44,22 @@ function M.setup(opts)
 
   vim.api.nvim_create_user_command("DimParensStatus", function()
     local hl = vim.api.nvim_get_hl(0, { name = config.options.highlight_group })
+    local extmark_count = #vim.api.nvim_buf_get_extmarks(0, ns, 0, -1, {})
     print("DimParens: " .. (enabled and "Enabled" or "Disabled"))
     print("Highlight Group (" .. config.options.highlight_group .. "):")
     print(vim.inspect(hl))
+    print("Extmarks in current buffer: " .. extmark_count)
   end, {})
+
+  -- Apply dimming to all currently loaded buffers (fixes race condition with lazy loading)
+  for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
+    if vim.api.nvim_buf_is_loaded(bufnr) then
+      local ft = vim.bo[bufnr].filetype
+      if ft ~= "" and vim.tbl_contains(config.options.languages, ft) then
+        M.apply_dimming(bufnr, ft)
+      end
+    end
+  end
 end
 
 function M.apply_dimming(bufnr, ft)

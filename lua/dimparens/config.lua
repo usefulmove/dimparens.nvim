@@ -1,7 +1,7 @@
 local M = {}
 
 M.defaults = {
-  dim_weight = 0.5, -- How much to dim (0 = background, 1 = normal text)
+  dim_weight = 0.3, -- How much to dim (0 = background, 1 = normal text)
   highlight_group = "DimParens",
   languages = {
     "lua",

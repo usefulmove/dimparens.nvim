@@ -40,6 +40,14 @@ end
 
 --- Setup the highlights
 function M.setup_highlights(config)
+  -- Warn if termguicolors is not set (colors won't work properly)
+  if not vim.o.termguicolors then
+    vim.notify(
+      "dimparens.nvim: 'termguicolors' is not enabled. Colors may not display correctly.",
+      vim.log.levels.WARN
+    )
+  end
+
   local normal = get_hl("Normal")
   local comment = get_hl("Comment")
 
