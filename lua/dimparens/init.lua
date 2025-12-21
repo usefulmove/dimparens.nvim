@@ -22,6 +22,7 @@ local ft_to_lang = {
   cpp = "cpp",
 }
 
+
 function M.setup(opts)
   config.setup(opts)
   highlight.setup_highlights(config.options)
