@@ -6,7 +6,7 @@ A Neovim plugin that dims parentheses, brackets, and braces for better code clar
 
 - Neovim 0.9+
 - `termguicolors` enabled (`:set termguicolors`)
-- Treesitter parsers for your target languages (`:TSInstall lua python scheme`)
+- Treesitter parsers for your target languages (`:TSInstall lua python scheme racket`)
 
 ## Installation
 
@@ -15,10 +15,10 @@ Using [lazy.nvim](https://github.com/folke/lazy.nvim):
 ```lua
 {
   "usefulmove/dimparens.nvim",
-  ft = { "lua", "python", "scheme", "lisp" },  -- Load on these filetypes
+  ft = { "lua", "python", "scheme", "racket", "lisp" },  -- Load on these filetypes
   opts = {
     dim_weight = 0.5,  -- 0 = background color, 1 = normal text color
-    languages = { "lua", "python", "scheme", "lisp" },
+    languages = { "lua", "python", "scheme", "racket", "lisp" },
   },
 }
 ```
@@ -47,6 +47,7 @@ require("dimparens").setup({
   languages = {               -- Languages to enable dimming for
     "lua",
     "scheme",
+    "racket",
     "lisp",
     "python",
     "javascript",
@@ -80,6 +81,7 @@ Make sure the Treesitter parser is installed:
 ```vim
 :TSInstall python
 :TSInstall scheme
+:TSInstall racket
 ```
 
 ### Colors look wrong

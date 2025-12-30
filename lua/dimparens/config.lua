@@ -6,10 +6,9 @@ M.defaults = {
   languages = {
     "lua",
     "scheme",
-    "lisp",
+    "racket",
     "python",
-    "javascript",
-    "typescript",
+    "rust",
   },
 }
 

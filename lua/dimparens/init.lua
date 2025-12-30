@@ -15,11 +15,8 @@ local ft_to_lang = {
   lua = "lua",
   python = "python",
   scheme = "scheme",
-  lisp = "commonlisp",
-  javascript = "javascript",
-  typescript = "typescript",
-  c = "c",
-  cpp = "cpp",
+  racket = "racket",
+  rust = "rust",
 }
 
 
